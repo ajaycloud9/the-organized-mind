@@ -2,6 +2,10 @@
 
 An ambient always-on home dashboard running on a Raspberry Pi, displayed on a wall-mounted Samsung tablet. Shows real-time calendar events, Fitbit steps, world clocks, top priorities, and family health metrics — no cloud subscriptions required.
 
+![Dashboard running on Samsung Tab S6 Lite](dashboard/public/screenshots/dashboard.png)
+
+> Live on a wall-mounted Samsung Tab S6 Lite — Mumbai IST + LA PT clocks, live weather, shared calendars, and 7-day step history for both household members.
+
 ## Architecture
 
 ```
