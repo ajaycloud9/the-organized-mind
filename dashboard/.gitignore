@@ -1,0 +1,4 @@
+.env
+fitbit-tokens.json
+node_modules/
+data.json

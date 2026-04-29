@@ -1,0 +1,18 @@
+# Secrets and credentials
+home-automation/google-calander-secret.txt
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Environment files
+.env
+*.env.local
+
+# Runtime data
+dashboard/data.json
+dashboard/fitbit-tokens.json
+
+# OS
+.DS_Store
+Thumbs.db

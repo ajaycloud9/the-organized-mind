@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
+  <title>Organized Mind</title>
+  <style>
+    /* ── Anthropic brand fonts (exact CDN) ── */
+    @font-face {
+      font-family: 'Anthropic Sans';
+      src: url('https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/69971a00a3295036497e1a28_AnthropicSans-Roman-Web.woff2') format('woff2');
+      font-weight: 300 800; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Anthropic Sans';
+      src: url('https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/69971a016067bf14b9b8f48d_AnthropicSans-Italic-Web.woff2') format('woff2');
+      font-weight: 300 800; font-style: italic; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Anthropic Serif';
+      src: url('https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/69971a1551eb6cda0d656e8a_AnthropicSerif-Roman-Web.woff2') format('woff2');
+      font-weight: 300 800; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Anthropic Serif';
+      src: url('https://cdn.prod.website-files.com/67ce28cfec624e2b733f8a52/69971a15a9fb8c1107a3570e_AnthropicSerif-Italic-Web.woff2') format('woff2');
+      font-weight: 300 800; font-style: italic; font-display: swap;
+    }
+
+    /* ── Block Android WebView algorithmic darkening ── */
+    :root { color-scheme: light only; }
+    html { background: #faf9f5; forced-color-adjust: none; }
+    * { forced-color-adjust: none; }
+
+    /* ── Anthropic exact brand tokens ── */
+    :root {
+      --bg:        #faf9f5;
+      --surface:   #f0eee6;
+      --surface2:  #e8e6dc;
+      --text:      #141413;
+      --text2:     #3d3d3a;
+      --muted:     #5e5d59;
+      --hairline:  #d1cfc5;
+      --accent:    #c6613f;
+      --clay:      #d97757;
+      --accent-bg: #1414130d;
+      --accent-bd: rgba(198,97,63,0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Anthropic Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1px 1fr auto;
+      padding: 28px 40px 22px;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 20px;
+    }
+    .header-left { display: flex; flex-direction: column; gap: 4px; }
+    .date {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .tz-row    { display: flex; align-items: flex-start; gap: 28px; }
+    .tz-block  { display: flex; flex-direction: column; gap: 2px; }
+    .tz-label  {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
+    }
+    .tz-time {
+      font-size: 48px; font-weight: 800; letter-spacing: -3px; line-height: 0.9;
+      color: var(--text); font-family: 'Anthropic Sans', sans-serif;
+    }
+    .tz-ampm {
+      font-size: 12px; font-weight: 400; color: var(--muted);
+      margin-left: 2px; letter-spacing: 0.06em; vertical-align: 8px;
+    }
+    .tz-divider { width: 1px; background: var(--hairline); align-self: stretch; margin: 4px 0; }
+    .wx-row  { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+    .wx-icon { font-size: 14px; line-height: 1; }
+    .wx-temp { font-size: 13px; font-weight: 700; color: var(--text2); letter-spacing: -0.02em; }
+    .wx-desc { font-size: 10px; color: var(--muted); }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .brand-label {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .members {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+    .member-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--hairline);
+    }
+    .member-name {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .member-status {
+      position: absolute; bottom: 18px; right: 1px;
+      width: 9px; height: 9px;
+      border-radius: 50%; background: #6bbf7c;
+      border: 2px solid var(--bg);
+    }
+
+    /* ── Hairline divider ── */
+    .divider { background: var(--hairline); margin-bottom: 18px; }
+
+    /* ── 2×2 cards grid ── */
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px 24px;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeUp 0.4s ease both;
+    }
+    .card:nth-child(1) { animation-delay: 0.03s; }
+    .card:nth-child(2) { animation-delay: 0.07s; }
+    .card:nth-child(3) { animation-delay: 0.11s; }
+    .card:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-label {
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px; flex-shrink: 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* ── Calendar card ── */
+    .event-list { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    .event-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+    .event-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .event-meta { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; min-width: 72px; }
+    .event-time {
+      font-size: 15px; font-weight: 700;
+      color: var(--text); letter-spacing: -0.02em;
+      font-family: 'Anthropic Sans', sans-serif;
+      line-height: 1;
+    }
+    .event-day-badge {
+      font-size: 9px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600;
+    }
+    .event-title {
+      font-size: 15px; color: var(--text2);
+      font-family: 'Anthropic Serif', Georgia, serif;
+      line-height: 1.35; flex: 1;
+    }
+
+    .event-item.is-next .event-time  { color: var(--accent); }
+    .event-item.is-next .event-title { color: var(--text); font-weight: 600; }
+    .event-item.is-next .event-day-badge { color: var(--accent); opacity: 0.8; }
+
+    .event-empty {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      color: var(--muted); font-size: 13px;
+      font-style: italic; font-family: 'Anthropic Serif', Georgia, serif;
+    }
+    .event-empty-icon { font-size: 28px; opacity: 0.4; }
+
+    /* ── Fitness card ── */
+    .fitness-body {
+      flex: 1;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* Arc side */
+    .fitness-arc {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .arc-wrap { position: relative; width: 118px; height: 118px; }
+    .arc-wrap svg { transform: rotate(-90deg); }
+    .arc-bg   { fill: none; stroke: var(--hairline); stroke-width: 7; }
+    .arc-fill {
+      fill: none; stroke: var(--accent);
+      stroke-width: 7; stroke-linecap: round;
+      stroke-dasharray: 320; stroke-dashoffset: 320;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .arc-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .arc-steps {
+      font-size: 22px; font-weight: 800; line-height: 1;
+      letter-spacing: -1px; color: var(--text);
+      font-family: 'Anthropic Sans', sans-serif;
+    }
+    .arc-sub { font-size: 9px; color: var(--muted); margin-top: 4px; letter-spacing: 0.08em; font-weight: 600; }
+    .fitness-goal {
+      font-size: 11px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.12em;
+      font-weight: 600; text-align: center;
+    }
+    .fitness-goal span { color: var(--text2); font-weight: 700; }
+
+    /* Bar chart side */
+    .fitness-chart { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .chart-title {
+      font-size: 9px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.18em; font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .chart-svg-wrap { flex: 1; }
+    .chart-svg-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+    /* Fitness placeholder (Archana) */
+    .fitness-placeholder {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+      border: 1.5px dashed var(--hairline);
+      border-radius: 14px; padding: 20px;
+    }
+    .placeholder-icon { font-size: 26px; opacity: 0.35; }
+    .placeholder-text {
+      font-size: 13px; color: var(--muted);
+      font-style: italic; font-family: 'Anthropic Serif', Georgia, serif;
+      text-align: center; line-height: 1.5;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quote {
+      font-size: 12px; color: var(--muted);
+      font-style: italic; letter-spacing: 0.01em;
+      font-family: 'Anthropic Serif', Georgia, serif;
+    }
+    .updated { font-size: 9px; color: var(--hairline); letter-spacing: 0.08em; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="date" id="date-display">—</div>
+      <div class="tz-row">
+        <div class="tz-block">
+          <div class="tz-label">Mumbai · IST</div>
+          <div class="tz-time"><span id="ist-time">—</span><span class="tz-ampm" id="ist-ampm"></span></div>
+          <div class="wx-row">
+            <span class="wx-icon" id="wx-india-icon"></span>
+            <span class="wx-temp" id="wx-india-temp"></span>
+            <span class="wx-desc" id="wx-india-desc">—</span>
+          </div>
+        </div>
+        <div class="tz-divider"></div>
+        <div class="tz-block">
+          <div class="tz-label">Los Angeles · PT</div>
+          <div class="tz-time"><span id="pst-time">—</span><span class="tz-ampm" id="pst-ampm"></span></div>
+          <div class="wx-row">
+            <span class="wx-icon" id="wx-la-icon"></span>
+            <span class="wx-temp" id="wx-la-temp"></span>
+            <span class="wx-desc" id="wx-la-desc">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="brand">
+      <div class="members">
+        <div class="member">
+          <img class="member-avatar" src="/archana.png" alt="Archana">
+          <div class="member-status"></div>
+          <div class="member-name">Archana</div>
+        </div>
+        <div class="member">
+          <img class="member-avatar" src="/ajay.png" alt="Ajay">
+          <div class="member-status"></div>
+          <div class="member-name">Ajay</div>
+        </div>
+      </div>
+      <div class="brand-label">Organized Mind</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="main">
+
+    <!-- Row 1: Calendars -->
+    <div class="card">
+      <div class="card-label">Ajay · Calendar</div>
+      <div class="event-list" id="ajay-events"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Archana · Calendar</div>
+      <div class="event-list" id="archana-events"></div>
+    </div>
+
+    <!-- Row 2: Fitness -->
+    <div class="card">
+      <div class="card-label">Ajay · Fitness</div>
+      <div class="fitness-body">
+        <div class="fitness-arc">
+          <div class="arc-wrap">
+            <svg width="118" height="118" viewBox="0 0 118 118">
+              <circle class="arc-bg"   cx="59" cy="59" r="51"/>
+              <circle class="arc-fill" id="arc-fill" cx="59" cy="59" r="51"/>
+            </svg>
+            <div class="arc-center">
+              <div class="arc-steps" id="steps-val">—</div>
+              <div class="arc-sub">STEPS</div>
+            </div>
+          </div>
+          <div class="fitness-goal">Goal <span id="steps-goal-val">—</span></div>
+        </div>
+        <div class="fitness-chart">
+          <div class="chart-title">Last 7 Days</div>
+          <div class="chart-svg-wrap" id="chart-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Archana · Fitness</div>
+      <div class="fitness-body" id="archana-fitness-body">
+        <div class="fitness-arc">
+          <div class="arc-wrap">
+            <svg width="118" height="118" viewBox="0 0 118 118">
+              <circle class="arc-bg"   cx="59" cy="59" r="51"/>
+              <circle class="arc-fill" id="arc-fill-archana" cx="59" cy="59" r="51"/>
+            </svg>
+            <div class="arc-center">
+              <div class="arc-steps" id="archana-steps-val">—</div>
+              <div class="arc-sub">STEPS</div>
+            </div>
+          </div>
+          <div class="fitness-goal">Goal <span id="archana-steps-goal-val">—</span></div>
+        </div>
+        <div class="fitness-chart">
+          <div class="chart-title">Last 7 Days</div>
+          <div class="chart-svg-wrap" id="archana-chart-wrap"></div>
+        </div>
+      </div>
+      <div class="fitness-placeholder" id="archana-placeholder" style="display:none">
+        <div class="placeholder-icon">🏃</div>
+        <div class="placeholder-text">Set up iOS Shortcut<br>to see activity here</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="quote" id="quote"></div>
+    <div class="updated" id="updated"></div>
+  </div>
+
+  <script>
+    // ── World clocks ──
+    function fmtTz(tz) {
+      const s  = new Date().toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true });
+      const sp = s.lastIndexOf(' ');
+      return { time: s.slice(0, sp), ampm: s.slice(sp + 1) };
+    }
+    function tick() {
+      const ist = fmtTz('Asia/Kolkata');
+      const pt  = fmtTz('America/Los_Angeles');
+      document.getElementById('ist-time').textContent = ist.time;
+      document.getElementById('ist-ampm').textContent = ist.ampm;
+      document.getElementById('pst-time').textContent = pt.time;
+      document.getElementById('pst-ampm').textContent = pt.ampm;
+      document.getElementById('date-display').textContent =
+        new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase();
+    }
+    setInterval(tick, 1000);
+    tick();
+
+    // ── Weather ──
+    const WX = {
+      113:'☀️', 116:'⛅', 119:'☁️', 122:'☁️', 143:'🌫️', 176:'🌦️',
+      200:'⛈️', 248:'🌫️', 260:'🌫️', 263:'🌦️', 266:'🌦️', 293:'🌦️',
+      296:'🌦️', 299:'🌧️', 302:'🌧️', 305:'🌧️', 308:'🌧️', 311:'🌨️',
+      314:'🌨️', 317:'🌨️', 320:'🌨️', 323:'❄️',  326:'❄️',  329:'❄️',
+      332:'❄️',  335:'❄️',  338:'❄️',  353:'🌧️', 356:'🌧️', 359:'🌧️',
+      362:'🌨️', 365:'🌨️', 368:'❄️',  371:'❄️',  374:'🌨️', 377:'🌨️',
+      386:'⛈️', 389:'⛈️', 392:'⛈️', 395:'❄️'
+    };
+    async function fetchWeather() {
+      function applyWx(data, iconId, tempId, descId) {
+        const c = data.current_condition[0];
+        document.getElementById(iconId).textContent = WX[+c.weatherCode] || '🌡️';
+        document.getElementById(tempId).textContent = c.temp_C + '°C';
+        document.getElementById(descId).textContent = c.weatherDesc[0].value;
+      }
+      try {
+        const [india, la] = await Promise.all([
+          fetch('https://wttr.in/Mumbai?format=j1').then(r => r.json()),
+          fetch('https://wttr.in/Los+Angeles?format=j1').then(r => r.json())
+        ]);
+        applyWx(india, 'wx-india-icon', 'wx-india-temp', 'wx-india-desc');
+        applyWx(la,    'wx-la-icon',    'wx-la-temp',    'wx-la-desc');
+      } catch(e) { console.warn('Weather fetch failed:', e); }
+    }
+    fetchWeather();
+    setInterval(fetchWeather, 10 * 60 * 1000);
+
+    // ── Render calendar event list ──
+    function renderEvents(events, containerId) {
+      const el = document.getElementById(containerId);
+      if (!events || events.length === 0) {
+        el.innerHTML = `
+          <div class="event-empty">
+            <div class="event-empty-icon">📅</div>
+            <div>No upcoming events</div>
+          </div>`;
+        return;
+      }
+      el.innerHTML = events.map(ev => `
+        <div class="event-item${ev.is_next ? ' is-next' : ''}">
+          <div class="event-meta">
+            <div class="event-time">${ev.time}</div>
+            <div class="event-day-badge">${ev.day}</div>
+          </div>
+          <div class="event-title">${ev.title}</div>
+        </div>`
+      ).join('');
+    }
+
+    // ── Animate step arc ──
+    function animateArc(pct, arcId) {
+      const circ = +(2 * Math.PI * 51).toFixed(2);
+      const arc  = document.getElementById(arcId);
+      if (!arc) return;
+      arc.style.strokeDasharray  = circ;
+      arc.style.strokeDashoffset = circ;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        arc.style.strokeDashoffset = +(circ * (1 - Math.min(pct, 100) / 100)).toFixed(2);
+      }));
+    }
+
+    // ── Render 7-day bar chart ──
+    function renderBarChart(history, goal, wrapperId, showAvg) {
+      const wrap = document.getElementById(wrapperId);
+      if (!wrap) return;
+      if (!history || history.length === 0) {
+        wrap.innerHTML = '<div style="color:var(--muted);font-size:12px;font-style:italic;padding-top:16px">No history yet</div>';
+        return;
+      }
+
+      const W = 300, H = 140;
+      const LABEL_H = 20;
+      const BAR_AREA_H = H - LABEL_H;
+      const n = history.length;
+      const GAP = 7;
+      const BAR_W = Math.floor((W - GAP * (n - 1)) / n);
+      const maxVal = Math.max(...history.map(d => d.value), goal || 1, 1);
+      // Use local date (en-CA gives YYYY-MM-DD) to avoid UTC vs local mismatch near midnight
+      const todayStr = new Date().toLocaleDateString('en-CA');
+      const DAY_LETTERS = ['S','M','T','W','T','F','S'];
+
+      const bars = history.map((d, i) => {
+        const isToday  = d.date === todayStr;
+        const overGoal = goal && d.value >= goal;
+        const barH     = Math.max(5, Math.round((d.value / maxVal) * (BAR_AREA_H - 10)));
+        const x        = i * (BAR_W + GAP);
+        const y        = BAR_AREA_H - barH;
+        // Color: today = terracotta accent | over goal (past) = clay | under goal = dark slate
+        const fill = isToday ? 'var(--accent)' : overGoal ? 'var(--clay)' : 'var(--text2)';
+        const dayDate = new Date(d.date + 'T12:00:00');
+        const letter  = DAY_LETTERS[dayDate.getDay()];
+        return `
+          <rect x="${x}" y="${y}" width="${BAR_W}" height="${barH}" rx="3" fill="${fill}"/>
+          <text x="${x + BAR_W / 2}" y="${H - 4}" text-anchor="middle"
+            font-size="10" fill="${isToday ? 'var(--accent)' : 'var(--muted)'}"
+            font-family="Anthropic Sans, sans-serif" font-weight="${isToday ? 700 : 500}">${letter}</text>`;
+      }).join('');
+
+      // Goal line drawn ON TOP of bars so it's always visible
+      // Solid accent line with "10K" label at right end
+      const goalY = goal
+        ? BAR_AREA_H - Math.round((goal / maxVal) * (BAR_AREA_H - 10))
+        : null;
+      const goalLine = goalY !== null ? `
+        <line x1="0" y1="${goalY}" x2="${W - 30}" y2="${goalY}"
+          stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.55"/>
+        <text x="${W}" y="${goalY + 4}" text-anchor="end"
+          font-size="9" fill="var(--accent)" opacity="0.8"
+          font-family="Anthropic Sans, sans-serif" font-weight="700">10K</text>` : '';
+
+      // Optional 7-day average line
+      let avgLine = '';
+      if (showAvg && history.length > 0) {
+        const avg = Math.round(history.reduce((s, d) => s + d.value, 0) / history.length);
+        const avgY = BAR_AREA_H - Math.round((avg / maxVal) * (BAR_AREA_H - 10));
+        const avgK = avg >= 1000 ? (avg / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : avg;
+        avgLine = `
+          <line x1="0" y1="${avgY}" x2="${W - 36}" y2="${avgY}"
+            stroke="var(--text2)" stroke-width="1.5" opacity="0.7"/>
+          <text x="${W}" y="${avgY + 4}" text-anchor="end"
+            font-size="9" fill="var(--text2)" opacity="0.9"
+            font-family="Anthropic Sans, sans-serif" font-weight="700">~${avgK}</text>`;
+      }
+
+      // Render bars first, then avg line, then goal line on top
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"
+          style="width:100%;height:100%;display:block">${bars}${avgLine}${goalLine}</svg>`;
+    }
+
+    // ── Load data ──
+    async function loadData() {
+      try {
+        const d = await fetch('/data?t=' + Date.now()).then(r => r.json());
+
+        document.getElementById('date-display').textContent = d.date_display || '';
+
+        // Calendars
+        renderEvents((d.ajay    || {}).events, 'ajay-events');
+        renderEvents((d.archana || {}).events, 'archana-events');
+
+        // Ajay fitness
+        const ajay = d.ajay || {};
+        const steps = ajay.steps      ?? 0;
+        const goal  = ajay.steps_goal ?? 10000;
+        document.getElementById('steps-val').textContent      = steps.toLocaleString();
+        document.getElementById('steps-goal-val').textContent = goal.toLocaleString();
+        animateArc(Math.round(steps / goal * 100), 'arc-fill');
+        renderBarChart(ajay.steps_history, goal, 'chart-wrap');
+
+        // Archana fitness
+        const archana = d.archana || {};
+        if (archana.steps !== null && archana.steps !== undefined) {
+          document.getElementById('archana-fitness-body').style.display = 'flex';
+          document.getElementById('archana-placeholder').style.display  = 'none';
+          const aSteps = archana.steps      ?? 0;
+          const aGoal  = archana.steps_goal ?? 10000;
+          document.getElementById('archana-steps-val').textContent      = aSteps.toLocaleString();
+          document.getElementById('archana-steps-goal-val').textContent = aGoal.toLocaleString();
+          animateArc(Math.round(aSteps / aGoal * 100), 'arc-fill-archana');
+          renderBarChart(archana.steps_history, aGoal, 'archana-chart-wrap', true);
+        } else {
+          document.getElementById('archana-fitness-body').style.display = 'none';
+          document.getElementById('archana-placeholder').style.display  = 'flex';
+        }
+
+        // Footer
+        document.getElementById('quote').textContent = d.quote || '';
+        if (d.updated_at) {
+          document.getElementById('updated').textContent =
+            'Updated ' + new Date(d.updated_at).toLocaleTimeString('en-US',
+              { hour: '2-digit', minute: '2-digit' });
+        }
+      } catch (e) {
+        console.error('Data load failed:', e);
+      }
+    }
+
+    loadData();
+    setInterval(loadData, 60000);
+  </script>
+</body>
+</html>
