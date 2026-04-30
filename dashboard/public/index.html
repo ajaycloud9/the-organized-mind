@@ -57,9 +57,28 @@
           fetch('/data').then(r => r.json()),
           fetch('/ai-data').then(r => r.json()),
         ]);
-        if (dataRes.status === 'fulfilled') state.data = dataRes.value;
-        if (aiRes.status  === 'fulfilled') state.aiData = aiRes.value;
-        renderAll();
+
+        let changed = false;
+
+        if (dataRes.status === 'fulfilled') {
+          const json = JSON.stringify(dataRes.value);
+          if (json !== state._dataJson) {
+            state.data = dataRes.value;
+            state._dataJson = json;
+            changed = true;
+          }
+        }
+
+        if (aiRes.status === 'fulfilled') {
+          const json = JSON.stringify(aiRes.value);
+          if (json !== state._aiDataJson) {
+            state.aiData = aiRes.value;
+            state._aiDataJson = json;
+            changed = true;
+          }
+        }
+
+        if (changed) renderAll();
       } catch (e) {
         console.error('Fetch failed:', e);
       }

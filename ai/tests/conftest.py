@@ -154,6 +154,8 @@ def signal_response():
         {
             "headline": "AI framework cuts training time by 40%",
             "source": "Nature Machine Intelligence",
+            "url": "https://www.nature.com/articles/s42256-026-00123-4",
+            "date": "2026-04-28",
             "summary": "New framework optimises ML training across heterogeneous networks.",
             "why_it_matters": "Relevant to platform infrastructure decisions.",
             "category": "ML Infrastructure",
@@ -162,6 +164,8 @@ def signal_response():
         {
             "headline": "India CDAC demos 400Gbps optical switching",
             "source": "The Hindu BusinessLine",
+            "url": "https://www.thehindubusinessline.com/info-tech/cdac-400gbps-optical/article123.ece",
+            "date": "2026-04-27",
             "summary": "Domestically developed optical circuit switching for data centres.",
             "why_it_matters": "Shapes procurement options for infra teams in the region.",
             "category": "Network Hardware",
@@ -170,6 +174,8 @@ def signal_response():
         {
             "headline": "Room-temperature quantum networking over 50km fiber",
             "source": "Science",
+            "url": "https://www.science.org/doi/10.1126/science.abq1234",
+            "date": "2026-04-25",
             "summary": "Diamond-based emitters enable quantum state transmission at room temp.",
             "why_it_matters": "Informs long-term infrastructure roadmap planning.",
             "category": "Quantum Networking",
@@ -221,4 +227,18 @@ def restaurant_response():
         "description": "Upscale Greek dining in downtown Los Gatos.",
         "why_this_week": "You've been wanting a special-occasion dinner.",
         "reservation_tip": "Book 2 days ahead for weekend seating.",
+    }
+
+
+@pytest.fixture()
+def paper_response():
+    return {
+        "title": "Semi-transmitter-device-independent quantum key distribution",
+        "authors": "Qiang Zeng, Abhishek Mishra, Haoyang Wang et al.",
+        "url": "http://arxiv.org/abs/2604.25225v2",
+        "date": "2026-04-28",
+        "arxiv_id": "2604.25225",
+        "domain": "Quantum",
+        "summary": "This paper proposes a QKD protocol that relaxes device-independence assumptions on the transmitter side while maintaining security.",
+        "why_read": "Directly relevant to your entanglement-based QKD research — offers a new security model you could compare against your random grouping approach.",
     }

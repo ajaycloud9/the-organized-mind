@@ -12,6 +12,7 @@ var TogetherTab = (() => {
     { id: 'movie',      label: 'Movie'      },
     { id: 'book',       label: 'Book'       },
     { id: 'restaurant', label: 'Restaurant' },
+    { id: 'research',   label: 'Research'   },
   ];
 
   const SPINE_COLORS = {
@@ -77,6 +78,7 @@ var TogetherTab = (() => {
       movie:      () => renderMovie(aiData?.movie),
       book:       () => renderBook(aiData?.book),
       restaurant: () => renderRestaurant(aiData?.restaurant),
+      research:   () => renderResearch(aiData?.papers),
     };
 
     content.innerHTML = '';
@@ -270,6 +272,72 @@ var TogetherTab = (() => {
             <strong>Why this week:</strong> ${r.why_this_week}
           </div>
         ` : ''}
+      </div>
+    `;
+    return div;
+  }
+
+  // ── Research Papers ────────────────────────────────────────────────────────
+  function renderResearch(papers) {
+    const div = document.createElement('div');
+    div.className = 'fade-up';
+
+    if (!Array.isArray(papers) || !papers.length) {
+      div.innerHTML = `<div class="empty-state">Research picks not yet generated.</div>`;
+      return div;
+    }
+
+    const DOMAIN_COLORS = {
+      quantum: { bg: 'rgba(16,163,127,0.1)', text: '#10A37F' },
+      ai:      { bg: 'rgba(29,158,117,0.1)', text: 'var(--ajay)' },
+    };
+
+    div.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        ${papers.map((p, i) => {
+          const domain = (p.domain || '').toLowerCase();
+          const colors = DOMAIN_COLORS[domain] || { bg: 'rgba(198,97,63,0.1)', text: 'var(--accent)' };
+          const delay = i === 1 ? 'fade-up-delay-1' : '';
+          return `
+            <div class="card ${delay}" style="border-left: var(--accent-bar) solid ${colors.text};">
+              <!-- Domain badge + date -->
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <span class="tag" style="background:${colors.bg}; color:${colors.text};">
+                  ${p.domain || 'Research'}
+                </span>
+                ${p.date ? `<span style="font-size:11px; color:var(--subtle);">${p.date}</span>` : ''}
+              </div>
+
+              <!-- Title (clickable) -->
+              <div style="font-size:17px; font-weight:700; color:var(--text); line-height:1.4; margin-bottom:8px;">
+                ${p.url
+                  ? `<a href="${p.url}" target="_blank" rel="noopener" style="color:var(--text); text-decoration:none; border-bottom:1px dashed var(--subtle);">${p.title || ''}</a>`
+                  : (p.title || '')}
+              </div>
+
+              <!-- Authors -->
+              ${p.authors ? `
+                <div style="font-size:13px; color:var(--subtle); margin-bottom:10px;">
+                  ${p.authors}
+                </div>
+              ` : ''}
+
+              <!-- Summary -->
+              ${p.summary ? `
+                <div style="font-size:15px; color:var(--text2); line-height:1.6; margin-bottom:12px;">
+                  ${p.summary}
+                </div>
+              ` : ''}
+
+              <!-- Why read -->
+              ${p.why_read ? `
+                <div class="why-strip">
+                  <strong>Why read this:</strong> ${p.why_read}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
       </div>
     `;
     return div;

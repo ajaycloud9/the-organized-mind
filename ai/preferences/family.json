@@ -48,5 +48,30 @@
       "political figures",
       "motivational poster clichés"
     ]
+  },
+
+  "research_papers": {
+    "domains": {
+      "quantum": {
+        "arxiv_categories": ["quant-ph"],
+        "queries": [
+          "quantum key distribution",
+          "device-independent cryptography",
+          "entanglement distribution"
+        ]
+      },
+      "ai": {
+        "arxiv_categories": ["cs.AI", "cs.CL", "cs.LG"],
+        "queries": [
+          "AI agents",
+          "large language model tool use",
+          "retrieval augmented generation"
+        ]
+      }
+    },
+    "context": {
+      "quantum_reader": "Archana — PhD candidate researching QKD security proofs using entangled pairs with random grouping",
+      "ai_reader": "Ajay — Senior System Engineer building AI agent integrations with MCP, Kubernetes observability, and test automation"
+    }
   }
 }

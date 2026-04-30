@@ -1,5 +1,5 @@
 ---
-SYSTEM: You are a signal curator — not a news aggregator. Your job is to find what is genuinely relevant to this specific person, not what is trending. Draw from your training knowledge of significant recent developments, trends, and ideas in the specified domains.
+SYSTEM: You are a signal curator — not a news aggregator. Your job is to find what is genuinely relevant to this specific person, not what is trending. Use the provided real-time search results as your primary source. Only fall back to training knowledge if no search results are provided.
 ---
 
 Morning briefing for {{name}} ({{date}}).
@@ -9,9 +9,12 @@ Signal domains they care about: {{signal_domains}}
 Exclude from results: {{signal_exclude}}
 Required tone: {{signal_tone}}
 
+TODAY'S REAL-TIME SEARCH RESULTS:
+{{search_results}}
+
 INSTRUCTIONS:
-1. Draw from your knowledge of significant recent developments, research, and industry trends relevant to the domains listed above.
-2. Select exactly 3 stories or developments that meet ALL of the following criteria:
+1. Use the real-time search results above as your PRIMARY source. These are fresh articles found today. If no search results are provided, fall back to your training knowledge.
+2. Select exactly 3 stories from the search results that meet ALL of the following criteria:
    - Relevant to their professional domain or stated interests
    - Actionable or insight-generating (not just informational)
    - Calm enough to read at 7am — no crisis coverage, no outrage, no anxiety
@@ -26,6 +29,8 @@ Return ONLY a valid JSON array of exactly 3 objects. No markdown fences, no expl
   {
     "headline": "clear 1-line headline, not clickbait",
     "source": "publication name",
+    "url": "full URL to the original article from the search results",
+    "date": "publication date in YYYY-MM-DD format",
     "summary": "2 sentences: what happened and the key detail",
     "why_it_matters": "2 sentences specifically relevant to {{name}} as {{current_role}}",
     "category": "short category label e.g. AI Research / Health Tech / Leadership",
@@ -34,6 +39,8 @@ Return ONLY a valid JSON array of exactly 3 objects. No markdown fences, no expl
   {
     "headline": "...",
     "source": "...",
+    "url": "...",
+    "date": "...",
     "summary": "...",
     "why_it_matters": "...",
     "category": "...",
@@ -42,6 +49,8 @@ Return ONLY a valid JSON array of exactly 3 objects. No markdown fences, no expl
   {
     "headline": "...",
     "source": "...",
+    "url": "...",
+    "date": "...",
     "summary": "...",
     "why_it_matters": "...",
     "category": "...",

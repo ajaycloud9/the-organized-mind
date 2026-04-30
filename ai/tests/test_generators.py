@@ -20,6 +20,11 @@ def _patch_claude(module_path: str, return_value):
     return patch(f"{module_path}.call_claude", return_value=return_value)
 
 
+def _patch_search(module_path: str):
+    """Context manager that patches search_news to avoid network calls."""
+    return patch(f"{module_path}.search_news", return_value=[])
+
+
 # ---------------------------------------------------------------------------
 # generate_quote
 # ---------------------------------------------------------------------------
@@ -176,35 +181,35 @@ class TestGenerateSignal:
 
     def test_returns_list(self, signal_response, ajay_prefs):
         from generators.signal import generate_signal
-        with _patch_claude(self.MODULE, signal_response):
+        with _patch_search(self.MODULE), _patch_claude(self.MODULE, signal_response):
             result = generate_signal("ajay", "Wednesday, April 29 2026", ajay_prefs)
         assert isinstance(result, list)
 
     def test_returns_three_stories(self, signal_response, ajay_prefs):
         from generators.signal import generate_signal
-        with _patch_claude(self.MODULE, signal_response):
+        with _patch_search(self.MODULE), _patch_claude(self.MODULE, signal_response):
             result = generate_signal("ajay", "Wednesday, April 29 2026", ajay_prefs)
         assert len(result) == 3
 
     def test_each_story_has_required_keys(self, signal_response, ajay_prefs):
         from generators.signal import generate_signal
-        with _patch_claude(self.MODULE, signal_response):
+        with _patch_search(self.MODULE), _patch_claude(self.MODULE, signal_response):
             result = generate_signal("ajay", "Wednesday, April 29 2026", ajay_prefs)
         for i, story in enumerate(result):
-            for key in ("headline", "source", "summary", "why_it_matters"):
+            for key in ("headline", "source", "url", "date", "summary", "why_it_matters"):
                 assert key in story, f"signal story[{i}] missing key: {key}"
 
     def test_all_story_fields_are_strings(self, signal_response, ajay_prefs):
         from generators.signal import generate_signal
-        with _patch_claude(self.MODULE, signal_response):
+        with _patch_search(self.MODULE), _patch_claude(self.MODULE, signal_response):
             result = generate_signal("ajay", "Wednesday, April 29 2026", ajay_prefs)
         for story in result:
-            for key in ("headline", "source", "summary", "why_it_matters"):
+            for key in ("headline", "source", "url", "date", "summary", "why_it_matters"):
                 assert isinstance(story[key], str)
 
     def test_works_for_archana(self, signal_response, archana_prefs):
         from generators.signal import generate_signal
-        with _patch_claude(self.MODULE, signal_response):
+        with _patch_search(self.MODULE), _patch_claude(self.MODULE, signal_response):
             result = generate_signal("archana", "Wednesday, April 29 2026", archana_prefs)
         assert len(result) == 3
 
@@ -303,3 +308,51 @@ class TestGenerateRestaurant:
         from generators.restaurant import generate_restaurant
         with _patch_claude(self.MODULE, restaurant_response):
             generate_restaurant(family_prefs, [])
+
+
+# ---------------------------------------------------------------------------
+# generate_papers
+# ---------------------------------------------------------------------------
+
+class TestGeneratePapers:
+    MODULE = "generators.paper"
+
+    def test_returns_list(self, paper_response, family_prefs):
+        from generators.paper import generate_papers
+        with patch(f"{self.MODULE}.fetch_papers_for_domain", return_value=[
+            {"id": "2604.25225", "title": "Test Paper", "authors": ["A", "B"],
+             "abstract": "Abstract text", "date": "2026-04-28",
+             "url": "http://arxiv.org/abs/2604.25225v1", "categories": ["quant-ph"]},
+        ]), _patch_claude(self.MODULE, paper_response):
+            result = generate_papers(family_prefs, [])
+        assert isinstance(result, list)
+
+    def test_each_paper_has_required_keys(self, paper_response, family_prefs):
+        from generators.paper import generate_papers
+        with patch(f"{self.MODULE}.fetch_papers_for_domain", return_value=[
+            {"id": "2604.25225", "title": "Test Paper", "authors": ["A", "B"],
+             "abstract": "Abstract text", "date": "2026-04-28",
+             "url": "http://arxiv.org/abs/2604.25225v1", "categories": ["quant-ph"]},
+        ]), _patch_claude(self.MODULE, paper_response):
+            result = generate_papers(family_prefs, [])
+        for paper in result:
+            for key in ("title", "authors", "url", "date", "arxiv_id", "domain", "summary", "why_read"):
+                assert key in paper, f"paper missing key: {key}"
+
+    def test_filters_seen_papers(self, paper_response, family_prefs):
+        from generators.paper import generate_papers
+        # All candidates are already seen — should get empty results
+        with patch(f"{self.MODULE}.fetch_papers_for_domain", return_value=[
+            {"id": "2604.25225", "title": "Test Paper", "authors": ["A"],
+             "abstract": "Abstract", "date": "2026-04-28",
+             "url": "http://arxiv.org/abs/2604.25225v1", "categories": ["quant-ph"]},
+        ]), _patch_claude(self.MODULE, paper_response):
+            result = generate_papers(family_prefs, ["2604.25225"])
+        # No unseen candidates — no Claude call — empty result
+        assert result == []
+
+    def test_returns_empty_when_arxiv_fails(self, family_prefs):
+        from generators.paper import generate_papers
+        with patch(f"{self.MODULE}.fetch_papers_for_domain", return_value=[]):
+            result = generate_papers(family_prefs, [])
+        assert result == []

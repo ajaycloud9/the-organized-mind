@@ -25,6 +25,7 @@ from generators.signal import generate_signal
 from generators.movie import generate_movie
 from generators.book import generate_book
 from generators.restaurant import generate_restaurant
+from generators.paper import generate_papers
 
 OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "output", "ai-data.json")
 DATA_JSON_PATH = os.path.join(os.path.dirname(__file__), "..", "dashboard", "data.json")
@@ -166,11 +167,16 @@ def run():
             generate_restaurant, "restaurant", previous,
             family_prefs, load_seen("restaurants")
         )
+        output["papers"] = safe_call(
+            generate_papers, "papers", previous,
+            family_prefs, load_seen("papers")
+        )
     else:
         print("\nNot Monday — reusing last week's entertainment")
         output["movie"] = previous.get("movie", {})
         output["book"] = previous.get("book", {})
         output["restaurant"] = previous.get("restaurant", {})
+        output["papers"] = previous.get("papers", [])
 
     # ── Write output ──────────────────────────────────────────────────────────
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
@@ -201,6 +207,9 @@ def run():
         r = output.get("restaurant", {})
         if r.get("name"):
             append_seen("restaurants", r["name"])
+        for paper in output.get("papers", []):
+            if paper.get("arxiv_id"):
+                append_seen("papers", paper["arxiv_id"])
 
     total_keys = len([k for k in output if k not in ("generated_at", "date")])
     print(f"\nDone — {total_keys} content fields written")

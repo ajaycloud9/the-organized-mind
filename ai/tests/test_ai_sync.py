@@ -146,7 +146,7 @@ REQUIRED_OUTPUT_KEYS = [
     "focus_ajay", "focus_archana",
     "health_ajay", "health_archana",
     "signal_ajay", "signal_archana",
-    "movie", "book", "restaurant",
+    "movie", "book", "restaurant", "papers",
 ]
 
 
@@ -181,6 +181,8 @@ def _mock_generators(monkeypatch, word_resp, focus_resp, health_resp,
                         lambda *a, **kw: book_resp)
     monkeypatch.setattr(ai_sync, "generate_restaurant",
                         lambda *a, **kw: rest_resp)
+    monkeypatch.setattr(ai_sync, "generate_papers",
+                        lambda *a, **kw: [])
 
 
 class TestRun:
@@ -264,6 +266,7 @@ class TestRun:
         monkeypatch.setattr(ai_sync, "generate_signal", lambda *a, **kw: signal_response)
         monkeypatch.setattr(ai_sync, "generate_book", lambda *a, **kw: book_response)
         monkeypatch.setattr(ai_sync, "generate_restaurant", lambda *a, **kw: restaurant_response)
+        monkeypatch.setattr(ai_sync, "generate_papers", lambda *a, **kw: [])
 
         with patch("ai_sync.datetime") as mock_dt:
             mock_now = MagicMock()
@@ -312,6 +315,7 @@ class TestRun:
         monkeypatch.setattr(ai_sync, "generate_movie", lambda *a, **kw: movie_response)
         monkeypatch.setattr(ai_sync, "generate_book", lambda *a, **kw: book_response)
         monkeypatch.setattr(ai_sync, "generate_restaurant", lambda *a, **kw: restaurant_response)
+        monkeypatch.setattr(ai_sync, "generate_papers", lambda *a, **kw: [])
 
         with patch("ai_sync.datetime") as mock_dt:
             mock_now = MagicMock()

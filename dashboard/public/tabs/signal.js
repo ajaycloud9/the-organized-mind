@@ -75,19 +75,22 @@ var SignalTab = (() => {
     return `
       <div class="card ${delay}" style="border-left: var(--accent-bar) solid ${catStyle.text};">
 
-        <!-- Top row: category + source -->
+        <!-- Top row: category + source + date -->
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <span class="tag" style="background:${catStyle.bg}; color:${catStyle.text};">
             ${story.category || story.domain_tag || 'Signal'}
           </span>
-          ${story.source ? `
-            <span style="font-size:12px; color:var(--subtle); font-weight:600;">${story.source}</span>
-          ` : ''}
+          <div style="display:flex; align-items:center; gap:8px;">
+            ${story.date ? `<span style="font-size:11px; color:var(--subtle);">${story.date}</span>` : ''}
+            ${story.source ? `<span style="font-size:12px; color:var(--subtle); font-weight:600;">${story.source}</span>` : ''}
+          </div>
         </div>
 
-        <!-- Headline -->
+        <!-- Headline (clickable if url available) -->
         <div style="font-size:18px; font-weight:700; color:var(--text); line-height:1.4; margin-bottom:10px;">
-          ${story.headline || ''}
+          ${story.url
+            ? `<a href="${story.url}" target="_blank" rel="noopener" style="color:var(--text); text-decoration:none; border-bottom:1px dashed var(--subtle);">${story.headline || ''}</a>`
+            : (story.headline || '')}
         </div>
 
         <!-- Summary -->
