@@ -1,14 +1,13 @@
 /* ── Tab: Words — Word of the Day ────────────────────────────────────────────
    Reads: aiData.word_ajay, aiData.word_archana,
-          aiData.yesterday_word_ajay, aiData.yesterday_word_archana
-   Spaced repetition: shows yesterday's word for 5s, then fades to today's.
+          aiData.word_history_ajay, aiData.word_history_archana
+   Two-column: today's word (left) + recent words sidebar (right).
 ── */
 
 var WordsTab = (() => {
   const el = document.getElementById('tab-words');
   let currentPerson = 'ajay';
   let switcher = null;
-  let flashTimeout = null;
 
   const PERSON_COLOR = { ajay: 'var(--ajay)', archana: 'var(--archana)' };
 
@@ -36,55 +35,29 @@ var WordsTab = (() => {
   }
 
   function renderWord(aiData) {
-    clearTimeout(flashTimeout);
     const wordArea = document.getElementById('word-area');
     if (!wordArea) return;
 
-    const todayKey     = `word_${currentPerson}`;
-    const yesterdayKey = `yesterday_word_${currentPerson}`;
-    const today     = aiData?.[todayKey];
-    const yesterday = aiData?.[yesterdayKey];
+    const todayKey   = `word_${currentPerson}`;
+    const historyKey = `word_history_${currentPerson}`;
+    const today   = aiData?.[todayKey];
+    const history = aiData?.[historyKey] || [];
 
-    // Show yesterday's word flash if available
-    if (yesterday?.word) {
-      renderFlash(wordArea, yesterday);
-      flashTimeout = setTimeout(() => {
-        renderTodayWord(wordArea, today);
-      }, 5000);
+    if (history.length > 0) {
+      // Two-column layout
+      wordArea.innerHTML = `
+        <div style="display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start;">
+          <div id="word-today"></div>
+          <div id="word-history"></div>
+        </div>
+      `;
+      renderTodayWord(document.getElementById('word-today'), today);
+      renderHistory(document.getElementById('word-history'), history);
     } else {
-      renderTodayWord(wordArea, today);
+      // Full width if no history
+      wordArea.innerHTML = `<div id="word-today"></div>`;
+      renderTodayWord(document.getElementById('word-today'), today);
     }
-  }
-
-  function renderFlash(container, wordData) {
-    const color = PERSON_COLOR[currentPerson];
-    container.innerHTML = `
-      <div class="fade-up" style="
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 300px;
-        text-align: center;
-      ">
-        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-                    color: var(--subtle); margin-bottom: 20px;">Do you remember yesterday's word?</div>
-        <div style="font-size: 46px; font-weight: 800; color: ${color}; letter-spacing: -0.02em;">
-          ${wordData.word}
-        </div>
-        <div style="font-size: 15px; font-style: italic; color: var(--subtle); margin-top: 8px;">
-          ${wordData.part_of_speech || ''}
-        </div>
-        <div style="margin-top: 24px; display: flex; gap: 6px; align-items: center; color: var(--subtle); font-size: 13px;">
-          <div style="width: 24px; height: 3px; background: ${color}; border-radius: 2px;
-                      animation: shrink 5s linear forwards;"></div>
-          today's word arriving…
-        </div>
-        <style>
-          @keyframes shrink { from { width: 80px; } to { width: 0; } }
-        </style>
-      </div>
-    `;
   }
 
   function renderTodayWord(container, wordData) {
@@ -154,6 +127,30 @@ var WordsTab = (() => {
           </div>
         </div>
 
+      </div>
+    `;
+  }
+
+  function renderHistory(container, history) {
+    const color = PERSON_COLOR[currentPerson];
+    const labels = ['Yesterday', '2 days ago', '3 days ago', '4 days ago'];
+
+    container.innerHTML = `
+      <div class="card fade-up" style="background: var(--surface); padding: 20px;">
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+                    color: var(--subtle); margin-bottom: 16px;">Recent Words</div>
+        ${history.map((h, i) => `
+          <div style="margin-bottom: ${i < history.length - 1 ? '14px' : '0'}; padding-bottom: ${i < history.length - 1 ? '14px' : '0'};
+                      border-bottom: ${i < history.length - 1 ? '1px solid var(--hairline)' : 'none'};">
+            <div style="font-size: 11px; color: var(--subtle); margin-bottom: 4px;">${labels[i]}</div>
+            <div style="font-size: 20px; font-weight: 700; color: ${color}; margin-bottom: 4px;">${h.word}</div>
+            <div style="font-size: 12px; font-style: italic; color: var(--subtle); margin-bottom: 4px;">${h.part_of_speech || ''}</div>
+            <div style="font-size: 13px; color: var(--muted); line-height: 1.5;
+                        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+              ${h.definition || ''}
+            </div>
+          </div>
+        `).join('')}
       </div>
     `;
   }

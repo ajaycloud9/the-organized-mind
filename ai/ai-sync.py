@@ -88,9 +88,20 @@ def run():
         "date": today,
     }
 
-    # ── Yesterday's words (spaced repetition flash on Words tab) ──────────────
-    output["yesterday_word_ajay"] = previous.get("word_ajay", {})
-    output["yesterday_word_archana"] = previous.get("word_archana", {})
+    # ── Word history (rolling last 4 days for sidebar) ─────────────────────────
+    for person in ("ajay", "archana"):
+        history_key = f"word_history_{person}"
+        prev_word = previous.get(f"word_{person}", {})
+        old_history = previous.get(history_key, [])
+        # Prepend yesterday's word to history, keep max 4
+        if prev_word and prev_word.get("word"):
+            entry = {
+                "word": prev_word["word"],
+                "part_of_speech": prev_word.get("part_of_speech", ""),
+                "definition": prev_word.get("definition", ""),
+            }
+            old_history = [entry] + [h for h in old_history if h.get("word") != entry["word"]]
+        output[history_key] = old_history[:4]
 
     # ── Quote (shared household, 1 call) ─────────────────────────────────────
     print("\nGenerating quote...")

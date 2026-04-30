@@ -1,0 +1,55 @@
+EDUCATION
+PhD in Electrical and Computer Engineering Sept 2022 – Ongoing
+University of California, Santa Cruz Focus: Quantum Information Theory, QKD
+Master of Technology in Microelectronics and VLSI July 2019
+N.I.T Patna, India CGPA: 9.13
+Bachelor of Engineering in Electronics and Telecommunication July 2016
+University of Mumbai, India CGPA: 8.28
+CORE SKILLS
+• Quantum: Qiskit, Quantum Information Theory, PennyLane, qBraid
+• Programming: Python, C, C++, SystemVerilog, Verilog
+• Tools: MATLAB, Mathematica, Synopsys Verdi, Cadence JasperGold, Xilinx Vivado
+• Research Interests: Quantum Communication, Quantum Information Theory, Noise Modeling, Quantum Algorithms
+PUBLICATIONS
+A. J. Singh, Z. Rezki, Z. Ali, “Quantum Key Distribution Using Entangled Pairs with Random Grouping,” submitted to npj Wireless
+Technology.
+A. J. Singh, Z. Rezki, Z. Ali, “Quantum Key Distribution Using Entangled Pairs with Random Grouping,” Int. Conf. on Quantum
+Communications, Networking, and Computing (QCNC), 2026.
+RESEARCH & PROJECTS
+Universal Simulator for Quantum Walks (Womanium + WISER Program) 2025
+• Developed a universal quantum simulator for quantum walks, integrating realistic noise models to analyze algorithmic robustness.
+Gained hands-on exposure to hardware-level challenges and practical industry implementations. [GitHub]
+Quantum Hackathons & Challenges 2024–2025
+• Winner – Yale University Virtual Quantum Hackathon — Finalist – Wells Fargo Challenge (Phase 3) [GitHub], Nexus Global
+Challenge (Phase 3) — Participant – MIT iQuHack, SC Quantathon 2025
+WORK EXPERIENCE
+Teaching Assistant, UCSC Sept 2025 – Ongoing
+• Computer Systems and C Programming (Apr 2026 – Ongoing): Conducting lab sessions on C programming fundamentals.
+• Microcontroller Design (Jan 2026 – Mar 2026): Supervised projects implementing I2C, UART protocol in C.
+• Signals and Systems(Sept 2025 – Dec 2025): Led MATLAB/Python lab sessions, developed assignments, evaluated coursework, and
+provided conceptual and technical guidance.
+ASIC Design Verification Intern, NVIDIA Corporation Jun 2025 – Sept 2025
+• Designed and implemented a parameterized UVM testbench for I2C verification, improving scalability and reducing redundancy
+across multiple configurations.
+Graduate Student Researcher, UCSC Sept 2024 – May 2025
+• Research on QKD protocols: secure key exchange via quantum entanglement, QBER analysis with mathematical security proofs,
+resilience evaluation under adversarial attack models.
+ASIC Design Verification Intern, NVIDIA Corporation Jun 2024 – Sept 2024
+• Developed C++-based test cases to validate SoC functionality and interrupt connectivity of I3C.
+Teaching Assistant, UCSC Sept 2023 – Jun 2024
+• Computer Systems and C Programming (Apr 2024 – Jun 2024): Conducted lab sessions on C programming.
+• Microcontroller Design (Jan 2024 – Mar 2024): Supervised projects implementing UART protocol in C.
+• Signals and Systems (Sept 2023 – Dec 2023): Led team of 3 TAs, managed MATLAB/Python labs, created assignments, graded
+coursework, provided student guidance.
+Pre-Silicon Verification Engineer, Intel Corporation Aug 2019 – Jul 2022
+Bangalore, India
+• Verified low-speed peripherals (I2C, UART), interrupt controllers, IO controllers, and DMA in collaboration with design and validation
+teams.
+• Developed UVM testbenches and scoreboards for image processing IPs, detecting and resolving 30+ design issues.
+• Automated UVM test generation for register and peripheral verification using Perl/Python.
+• Performed functional and formal verification using SystemVerilog Assertions (SVA) and C-based environments.
+Graduate Intern, Intel Corporation Aug 2018 – Aug 2019
+Bangalore, India
+• Applied Formal Property Verification (FPV) using Cadence JasperGold to the data splicer module, identifying 18 design bugs.
+• Designed a Perl-based regression reporting utility with supervised machine learning, reducing manual effort by 70% and accelerating
+debugging workflows.

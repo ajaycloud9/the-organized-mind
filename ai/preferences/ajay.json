@@ -6,67 +6,131 @@
   "location": "Campbell, CA",
 
   "career": {
-    "current_role": "Senior Software Engineer",
-    "company": "TODO — company name",
+    "current_role": "Senior System Engineer",
+    "company": "Extreme Networks",
     "level": "Senior",
     "next_level": "Staff Engineer",
-    "future_level": "Principal / Architect",
-    "domain": "TODO — e.g. Networking infrastructure / Platform engineering",
+    "future_level": "Principal Engineer / Director of Quality",
+    "domain": "Quality Engineering, AI Governance & Platform Enablement",
     "skills_current": [
-      "TODO — e.g. Distributed systems design",
-      "TODO — e.g. Python / Go",
-      "TODO — e.g. Kubernetes"
+      "Python",
+      "Go",
+      "Bash",
+      "Kubernetes (EKS, OpenShift, Tanzu)",
+      "k6 scale testing",
+      "Pytest",
+      "Selenium",
+      "Cypress",
+      "BDD / Cucumber",
+      "Jenkins / GitLab CI / GitHub Actions",
+      "Helm",
+      "Terraform",
+      "Ansible",
+      "Prometheus / Grafana / Loki",
+      "MCP integrations (Kubernetes, Grafana, Loki, Prometheus)",
+      "AI agents & custom skills",
+      "Chaos Mesh",
+      "Docker / KVM",
+      "OpenStack",
+      "qTest / TestRail / JIRA"
     ],
     "skills_to_learn": [
-      "TODO — e.g. System design at Staff scope",
-      "TODO — e.g. Technical leadership",
-      "TODO — e.g. RFC / design doc writing",
-      "TODO — e.g. Cross-team influence"
+      "System design at Staff scope",
+      "Technical leadership & mentoring",
+      "RFC / design doc authorship",
+      "Cross-org platform strategy",
+      "Production / SRE ownership at scale",
+      "AI/ML pipeline engineering"
     ],
     "resume": {
-      "summary": "TODO — 2-3 sentence career summary",
+      "summary": "Quality and platform engineer with 7+ years building test infrastructure, automation frameworks, and observability systems for cloud-native platforms. Currently driving AI Governance and scale readiness at Extreme Networks. Proven track record across VMware RAN and Nokia 5G core, with expertise in Kubernetes, Go, Python, and MCP-based AI integrations.",
       "experience": [
         {
-          "role": "Senior Software Engineer",
-          "company": "TODO",
-          "years": "TODO",
+          "role": "Senior System Engineer",
+          "company": "Extreme Networks",
+          "years": "Sep 2024 – Present",
           "highlights": [
-            "TODO — key achievement",
-            "TODO — key achievement"
+            "Led end-to-end test and integration for NG-IAM including scale test design and Grafana observability, targeting 88 critical business workflows",
+            "Key contributor to AI Governance initiative — introduced MCP-based integrations (Kubernetes, Grafana, Loki, Prometheus) for company-wide adoption",
+            "Built centralized repository of custom AI agents and skills for SRE troubleshooting, testing workflows, and service-level diagnostics",
+            "Designed Go-based common test automation framework adopted across PlatformCommon services",
+            "Introduced k6-based scale testing framework integrated with monitoring stack to identify performance trends pre-integration",
+            "Partnered with CloudOps to build custom service dashboards with CI/CD pipelines shipping dashboards with product releases"
           ]
         },
         {
-          "role": "TODO — previous role",
-          "company": "TODO",
-          "years": "TODO",
+          "role": "Member of Technical Staff 3",
+          "company": "VMware",
+          "years": "Feb 2022 – Aug 2024",
           "highlights": [
-            "TODO",
-            "TODO"
+            "System test of RAN Intelligent Controller (RIC) across cloud platforms including VMware and EKS",
+            "Implemented 200+ BDD test scenarios and automated 20 UI tests with Selenium (40% bug detection increase)",
+            "Managed 18 Kubernetes clusters for development and nightly CI, reducing setup time by 60%",
+            "Introduced Chaos Mesh resiliency tests covering 15 critical scenarios (20% improvement in stability)",
+            "Scheduled 8 nightly pipelines with daily TestRail reports, reducing release testing cycle by 40%"
+          ]
+        },
+        {
+          "role": "Software Quality Engineer",
+          "company": "Nokia",
+          "years": "Sep 2019 – Feb 2022",
+          "highlights": [
+            "Performance testing of Cloud Mobile Gateway on OpenStack, KVM, and VMware platforms",
+            "Automated deployment of Nokia virtual service router and 4G/5G core components (SMF, UPF) using heat templates and ovftool",
+            "Scripted test cases in Python and PowerShell for end-to-end validation",
+            "Collaborated with Software Engineers and Product owners on major releases and production deployments"
+          ]
+        },
+        {
+          "role": "Software Quality Engineer (Intern)",
+          "company": "Nokia",
+          "years": "May 2018 – Dec 2018",
+          "highlights": [
+            "Scripted in Python and bash to customize OpenStack installation for Cloud Mobile Gateway deployment",
+            "Patched and upgraded VMware components for CMG server setup"
           ]
         }
       ],
       "education": [
         {
-          "degree": "TODO — e.g. B.S. Computer Science",
-          "school": "TODO",
-          "year": "TODO"
+          "degree": "M.S. Computer Systems Networking and Telecommunication",
+          "school": "Northeastern University, Boston, MA",
+          "year": "2017–2019"
+        },
+        {
+          "degree": "B.E. Electronics and Telecommunication Engineering",
+          "school": "Mumbai University, India",
+          "year": "2012–2016"
         }
       ],
-      "certifications": ["TODO — e.g. AWS Solutions Architect"]
+      "certifications": [
+        "AWS Cloud Practitioner",
+        "Certified Kubernetes Application Developer (CKAD)"
+      ]
     }
   },
 
   "learning": {
     "word_style": "mix of uncommon, practical, and philosophical",
-    "interests": ["technology", "science", "philosophy", "systems thinking"]
+    "interests": [
+      "AI agents and MCP tooling",
+      "cloud-native infrastructure",
+      "observability and SRE",
+      "distributed systems",
+      "platform engineering",
+      "networking and SDN",
+      "open-source projects"
+    ]
   },
 
   "news_signals": {
     "domains": [
-      "AI and machine learning",
-      "networking technology",
-      "India tech sector",
-      "science breakthroughs"
+      "AI agents, MCP ecosystem, and LLM tooling",
+      "Kubernetes and cloud-native platforms",
+      "Observability (Grafana, Prometheus, OpenTelemetry)",
+      "Enterprise networking and Extreme Networks",
+      "Quality engineering and test automation",
+      "India tech sector"
     ],
     "exclude": ["politics", "crime", "celebrity news", "sports"],
     "tone": "opportunity and insight, not anxiety"
@@ -76,11 +140,12 @@
     "steps_goal": 10000,
     "device": "fitbit",
     "available_nearby": [
-      "TODO — fill with REAL locations in Campbell / San Jose",
-      "e.g. Los Gatos Creek Trail (10 min walk from home)",
-      "e.g. Vasona Lake County Park (hiking/walking, 5 min drive)",
-      "e.g. 24 Hour Fitness Campbell (0.5 miles)",
-      "e.g. Home dumbbells + yoga mat"
+      "Los Gatos Creek Trail (10 min walk from home, flat paved path)",
+      "Vasona Lake County Park (hiking and walking loops, 5 min drive)",
+      "Campbell Park (0.5 miles, basketball courts and track)",
+      "Pruneyard / The Pruneyard running loop (5 min walk)",
+      "John D. Morgan Park (1 mile, open fields and walking path)",
+      "Home — dumbbells, resistance bands, yoga mat"
     ],
     "exercise_preferences": ["running", "walking", "hiking"],
     "avoid": [],

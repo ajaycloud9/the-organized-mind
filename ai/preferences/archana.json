@@ -6,67 +6,146 @@
   "location": "Campbell, CA",
 
   "career": {
-    "current_role": "Product Manager",
-    "company": "TODO — company name",
-    "level": "TODO — e.g. Senior PM / PM II",
-    "next_level": "TODO — e.g. Group PM / Director of Product",
-    "future_level": "TODO — e.g. VP of Product",
-    "domain": "TODO — e.g. Consumer / Platform / Health tech",
+    "current_role": "PhD Candidate, Electrical & Computer Engineering",
+    "company": "University of California, Santa Cruz",
+    "level": "PhD Candidate (4th year, graduating 2027)",
+    "next_level": "Quantum Research Scientist (Industry)",
+    "future_level": "Senior / Principal Research Scientist / Research Lead",
+    "domain": "Quantum Information Theory, QKD & ASIC Design Verification",
+    "career_context": "Has NVIDIA full-time offer in ASIC verification (safety net). Ideal path: quantum industry roles at IBM Quantum, Google Quantum AI, Quantinuum, PsiQuantum, or NVIDIA cuQuantum group — leveraging both the PhD research AND verification expertise for quantum hardware verification (rare combo).",
     "skills_current": [
-      "TODO — e.g. Product strategy",
-      "TODO — e.g. Cross-functional leadership",
-      "TODO — e.g. Data-driven decision making"
+      "Quantum Information Theory",
+      "Qiskit",
+      "PennyLane",
+      "qBraid",
+      "Python",
+      "C / C++",
+      "SystemVerilog / Verilog",
+      "UVM testbench design",
+      "Formal Property Verification (JasperGold)",
+      "MATLAB / Mathematica",
+      "Xilinx Vivado",
+      "Synopsys Verdi",
+      "Perl",
+      "SVA (SystemVerilog Assertions)"
     ],
     "skills_to_learn": [
-      "TODO — e.g. Executive stakeholder management",
-      "TODO — e.g. P&L ownership",
-      "TODO — e.g. Building and scaling PM teams",
-      "TODO — e.g. Go-to-market strategy"
+      "Quantum error correction and fault tolerance",
+      "Quantum hardware verification (bridging QIT + verification)",
+      "Industry research positioning and networking",
+      "Quantum networking protocols at scale",
+      "Publishing in top-tier journals (IEEE, Nature, PRL)",
+      "Technical interview prep for quantum research roles"
     ],
     "resume": {
-      "summary": "TODO — 2-3 sentence career summary",
+      "summary": "PhD candidate researching Quantum Key Distribution and information theory at UC Santa Cruz, with 3 years of pre-silicon verification at Intel and two NVIDIA ASIC verification internships. Published at QCNC 2026, winner of Yale Quantum Hackathon, and experienced TA leading teams across C programming, microcontrollers, and signals courses.",
       "experience": [
         {
-          "role": "Product Manager",
-          "company": "TODO",
-          "years": "TODO",
+          "role": "Teaching Assistant",
+          "company": "UC Santa Cruz",
+          "years": "Sep 2025 – Present",
           "highlights": [
-            "TODO — key achievement",
-            "TODO — key achievement"
+            "Conducting lab sessions on C programming fundamentals (Apr 2026 – present)",
+            "Supervised microcontroller projects implementing I2C and UART protocols in C",
+            "Led MATLAB/Python lab sessions for Signals and Systems, developed assignments and evaluated coursework"
           ]
         },
         {
-          "role": "TODO — previous role",
-          "company": "TODO",
-          "years": "TODO",
+          "role": "ASIC Design Verification Intern",
+          "company": "NVIDIA Corporation",
+          "years": "Jun 2025 – Sep 2025",
           "highlights": [
-            "TODO",
-            "TODO"
+            "Designed and implemented a parameterized UVM testbench for I2C verification",
+            "Improved scalability and reduced redundancy across multiple configurations"
+          ]
+        },
+        {
+          "role": "Graduate Student Researcher",
+          "company": "UC Santa Cruz",
+          "years": "Sep 2024 – May 2025",
+          "highlights": [
+            "Research on QKD protocols: secure key exchange via quantum entanglement",
+            "QBER analysis with mathematical security proofs and resilience evaluation under adversarial attack models"
+          ]
+        },
+        {
+          "role": "ASIC Design Verification Intern",
+          "company": "NVIDIA Corporation",
+          "years": "Jun 2024 – Sep 2024",
+          "highlights": [
+            "Developed C++-based test cases to validate SoC functionality and interrupt connectivity of I3C"
+          ]
+        },
+        {
+          "role": "Pre-Silicon Verification Engineer",
+          "company": "Intel Corporation",
+          "years": "Aug 2019 – Jul 2022",
+          "highlights": [
+            "Verified low-speed peripherals (I2C, UART), interrupt controllers, IO controllers, and DMA",
+            "Developed UVM testbenches and scoreboards for image processing IPs, detecting 30+ design issues",
+            "Automated UVM test generation for register and peripheral verification using Perl/Python",
+            "Performed functional and formal verification using SVA and C-based environments"
+          ]
+        },
+        {
+          "role": "Graduate Intern",
+          "company": "Intel Corporation",
+          "years": "Aug 2018 – Aug 2019",
+          "highlights": [
+            "Applied Formal Property Verification using JasperGold, identifying 18 design bugs",
+            "Designed Perl-based regression reporting utility with ML, reducing manual effort by 70%"
           ]
         }
       ],
       "education": [
         {
-          "degree": "TODO — e.g. MBA / B.S. Engineering",
-          "school": "TODO",
-          "year": "TODO"
+          "degree": "PhD in Electrical and Computer Engineering",
+          "school": "University of California, Santa Cruz",
+          "year": "2022 – Ongoing"
+        },
+        {
+          "degree": "M.Tech in Microelectronics and VLSI",
+          "school": "N.I.T Patna, India",
+          "year": "2019"
+        },
+        {
+          "degree": "B.E. in Electronics and Telecommunication",
+          "school": "University of Mumbai, India",
+          "year": "2016"
         }
       ],
-      "certifications": ["TODO"]
+      "publications": [
+        "A. J. Singh, Z. Rezki, Z. Ali — Quantum Key Distribution Using Entangled Pairs with Random Grouping — submitted to npj Wireless Technology",
+        "A. J. Singh, Z. Rezki, Z. Ali — Quantum Key Distribution Using Entangled Pairs with Random Grouping — QCNC 2026"
+      ],
+      "awards": [
+        "Winner — Yale University Virtual Quantum Hackathon",
+        "Finalist — Wells Fargo Quantum Challenge (Phase 3)",
+        "Finalist — Nexus Global Quantum Challenge (Phase 3)",
+        "Participant — MIT iQuHack, SC Quantathon 2025"
+      ]
     }
   },
 
   "learning": {
     "word_style": "elegant, poetic, and emotionally resonant words",
-    "interests": ["wellness", "psychology", "design", "leadership"]
+    "interests": [
+      "quantum computing and information theory",
+      "mathematical physics",
+      "chip design and semiconductor industry",
+      "academic research and publishing",
+      "wellness and mindfulness",
+      "women in STEM"
+    ]
   },
 
   "news_signals": {
     "domains": [
-      "health and wellness research",
-      "product management",
-      "women in leadership",
-      "mindfulness and psychology"
+      "Quantum computing and QKD research",
+      "Semiconductor and ASIC design (NVIDIA, Intel)",
+      "Academic research in physics and ECE",
+      "Women in STEM and research leadership",
+      "India tech and science ecosystem"
     ],
     "exclude": ["politics", "crime", "celebrity news", "sports"],
     "tone": "empowering and actionable"
@@ -76,10 +155,11 @@
     "steps_goal": 10000,
     "device": "apple_watch",
     "available_nearby": [
-      "TODO — fill with REAL locations in Campbell / San Jose",
-      "e.g. Los Gatos Creek Trail (10 min walk from home)",
-      "e.g. Vasona Lake County Park (hiking/walking, 5 min drive)",
-      "e.g. Home yoga mat + resistance bands"
+      "Los Gatos Creek Trail (10 min walk from home, flat paved path)",
+      "Vasona Lake County Park (hiking and walking loops, 5 min drive)",
+      "Campbell Park (0.5 miles, walking path and open fields)",
+      "John D. Morgan Park (1 mile, quiet morning walks)",
+      "Home — yoga mat, resistance bands"
     ],
     "exercise_preferences": ["yoga", "walking", "hiking"],
     "avoid": [],

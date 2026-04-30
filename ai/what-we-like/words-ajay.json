@@ -1,3 +1,6 @@
 [
-  "emergent"
+  "emergent",
+  "orthogonal",
+  "idempotent",
+  "ephemeral"
 ]
