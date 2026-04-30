@@ -38,7 +38,7 @@ RESET := \033[0m
         deploy restart dev \
         status logs \
         iteration clean \
-        screenshot kiosk-reload kiosk-deploy
+        screenshot gallery kiosk-reload kiosk-deploy
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  HELP
@@ -64,6 +64,7 @@ help:
 	@echo "  $(CYAN)make clean$(RESET)        Remove Python cache files"
 	@echo ""
 	@echo "  $(CYAN)make screenshot$(RESET)   Take a screenshot of the kiosk tablet"
+	@echo "  $(CYAN)make gallery$(RESET)      Capture all 6 tabs → docs/screenshots/"
 	@echo "  $(CYAN)make kiosk-reload$(RESET) Clear cache + reload tablet browser"
 	@echo "  $(CYAN)make kiosk-deploy$(RESET) Deploy → sync → reload tablet → screenshot"
 	@echo ""
@@ -250,6 +251,12 @@ kiosk-reload:
 	curl -sf "$(KIOSK_API)/?cmd=loadUrl&url=$(DASH_URL)/?v=$${TS}&password=$(KIOSK_PASS)&type=json" > /dev/null && \
 	echo "$(GREEN)✓ Cache cleared + page reloaded$(RESET)" || \
 	echo "$(RED)✗ Failed — is the tablet reachable at $(KIOSK_IP)?$(RESET)"
+
+gallery:
+	@echo "$(BOLD)Capturing all 6 tab screenshots...$(RESET)"
+	@KIOSK_IP=$(KIOSK_IP) KIOSK_PORT=$(KIOSK_PORT) KIOSK_PASS=$(KIOSK_PASS) DASH_URL=$(DASH_URL) \
+		./scripts/screenshot-gallery.sh docs/screenshots
+	@echo "$(GREEN)✓ Gallery updated — see docs/GALLERY.md$(RESET)"
 
 kiosk-deploy: deploy sync kiosk-reload
 	@echo "$(BOLD)Waiting for page to render...$(RESET)"
