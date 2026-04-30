@@ -37,7 +37,8 @@ RESET := \033[0m
         sync ai-run \
         deploy restart dev \
         status logs \
-        iteration clean
+        iteration clean \
+        screenshot kiosk-reload kiosk-deploy
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  HELP
@@ -61,6 +62,10 @@ help:
 	@echo ""
 	@echo "  $(CYAN)make iteration$(RESET)    test → ai-run → deploy → status  (full cycle)"
 	@echo "  $(CYAN)make clean$(RESET)        Remove Python cache files"
+	@echo ""
+	@echo "  $(CYAN)make screenshot$(RESET)   Take a screenshot of the kiosk tablet"
+	@echo "  $(CYAN)make kiosk-reload$(RESET) Clear cache + reload tablet browser"
+	@echo "  $(CYAN)make kiosk-deploy$(RESET) Deploy → sync → reload tablet → screenshot"
 	@echo ""
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -218,3 +223,36 @@ clean:
 	find $(AI_DIR) -name "*.pyc" -delete 2>/dev/null; true
 	find $(AI_DIR) -type d -name .pytest_cache -exec rm -rf {} + 2>/dev/null; true
 	@echo "$(GREEN)✓ Clean$(RESET)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  KIOSK (Samsung Tab via Fully Kiosk Browser)
+#  Tablet IP: 10.0.0.69, REST API port: 2323, password: 1234
+# ─────────────────────────────────────────────────────────────────────────────
+
+KIOSK_IP      := 10.0.0.69
+KIOSK_PORT    := 2323
+KIOSK_PASS    := 1234
+KIOSK_API     := http://$(KIOSK_IP):$(KIOSK_PORT)
+DASH_URL      := http://10.0.0.171:3000
+SCREENSHOT    := /tmp/tablet.png
+
+screenshot:
+	@echo "$(BOLD)Taking tablet screenshot...$(RESET)"
+	@curl -sf "$(KIOSK_API)/?cmd=getScreenshot&password=$(KIOSK_PASS)" -o $(SCREENSHOT) && \
+		echo "$(GREEN)✓ Saved to $(SCREENSHOT)$(RESET)" || \
+		echo "$(RED)✗ Failed — is the tablet reachable at $(KIOSK_IP)?$(RESET)"
+
+kiosk-reload:
+	@echo "$(BOLD)Reloading kiosk browser...$(RESET)"
+	@TS=$$(date +%s) && \
+	curl -sf "$(KIOSK_API)/?cmd=clearCache&password=$(KIOSK_PASS)&type=json" > /dev/null && \
+	sleep 1 && \
+	curl -sf "$(KIOSK_API)/?cmd=loadUrl&url=$(DASH_URL)/?v=$${TS}&password=$(KIOSK_PASS)&type=json" > /dev/null && \
+	echo "$(GREEN)✓ Cache cleared + page reloaded$(RESET)" || \
+	echo "$(RED)✗ Failed — is the tablet reachable at $(KIOSK_IP)?$(RESET)"
+
+kiosk-deploy: deploy sync kiosk-reload
+	@echo "$(BOLD)Waiting for page to render...$(RESET)"
+	@sleep 7
+	@$(MAKE) --no-print-directory screenshot
+	@echo "$(GREEN)✓ Kiosk deploy complete — check $(SCREENSHOT)$(RESET)"
