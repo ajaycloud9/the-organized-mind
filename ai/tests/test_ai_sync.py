@@ -139,6 +139,7 @@ class TestSafeCall:
 
 REQUIRED_OUTPUT_KEYS = [
     "generated_at", "date",
+    "roles_ajay", "roles_archana",
     "word_history_ajay", "word_history_archana",
     "quote",
     "word_ajay", "word_archana",

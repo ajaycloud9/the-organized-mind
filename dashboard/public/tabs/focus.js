@@ -7,12 +7,6 @@ var FocusTab = (() => {
   const el = document.getElementById('tab-focus');
   let currentPerson = 'ajay';
 
-  // Minimal role labels from preferences (populated via ai-data or defaults)
-  const ROLES = {
-    ajay:    { current: 'Senior Software Engineer', next: 'Staff Engineer',   future: 'Principal / Architect' },
-    archana: { current: 'Product Manager',           next: 'Group PM',         future: 'VP of Product'         },
-  };
-
   const PERSON_COLOR = { ajay: 'var(--ajay)', archana: 'var(--archana)' };
 
   function render(aiData) {
@@ -41,7 +35,7 @@ var FocusTab = (() => {
     if (!area) return;
 
     const data = aiData?.[`focus_${currentPerson}`];
-    const roles = ROLES[currentPerson];
+    const roles = aiData?.[`roles_${currentPerson}`] || { current: '', next: '', future: '' };
     const color = PERSON_COLOR[currentPerson];
 
     if (!data) {

@@ -88,6 +88,14 @@ def run():
         "date": today,
     }
 
+    # ── Role metadata (for Focus tab UI) ──────────────────────────────────────
+    for person, prefs in [("ajay", ajay_prefs), ("archana", archana_prefs)]:
+        output[f"roles_{person}"] = {
+            "current": prefs["career"]["current_role"],
+            "next": prefs["career"]["next_level"],
+            "future": prefs["career"]["future_level"],
+        }
+
     # ── Word history (rolling last 4 days for sidebar) ─────────────────────────
     for person in ("ajay", "archana"):
         history_key = f"word_history_{person}"
