@@ -130,14 +130,22 @@
       if (window.Nav) Nav.init(switchTab);
       if (window.Header) Header.init();
 
+      // Hash-based tab routing (e.g. #words, #focus)
+      const hashTab = location.hash.replace('#', '');
+      if (hashTab && ['home','words','focus','health','together','signal'].includes(hashTab)) {
+        switchTab(hashTab);
+      }
+
       fetchAll();
 
       // Refresh data every 60 seconds
       setInterval(fetchAll, 60_000);
 
-      // Check auto-tab schedule every 30 seconds
-      checkAutoSchedule();
-      setInterval(checkAutoSchedule, 30_000);
+      // Check auto-tab schedule every 30 seconds (skip if hash-overridden)
+      if (!hashTab) {
+        checkAutoSchedule();
+        setInterval(checkAutoSchedule, 30_000);
+      }
     });
   </script>
 </body>

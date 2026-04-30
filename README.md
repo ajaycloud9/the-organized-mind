@@ -4,6 +4,8 @@ An ambient always-on home dashboard for a household of two. Runs on a Raspberry 
 
 > No SaaS subscriptions. No push notifications. Just a quiet wall screen that knows your day before you do.
 
+📸 **[View the screenshot gallery →](docs/GALLERY.md)**
+
 ---
 
 ## Design Principles
