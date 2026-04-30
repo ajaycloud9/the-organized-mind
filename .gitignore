@@ -13,6 +13,17 @@ npm-debug.log*
 dashboard/data.json
 dashboard/fitbit-tokens.json
 
+# Python
+ai/.venv/
+__pycache__/
+*.pyc
+
+# Generated output
+ai/output/
+
+# Backups
+*.bak
+
 # OS
 .DS_Store
 Thumbs.db

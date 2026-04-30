@@ -1,0 +1,47 @@
+:root {
+  /* ── Backgrounds ──────────────────────────────────── */
+  --bg:        #faf9f5;
+  --surface:   #f0eee6;
+  --surface2:  #e8e6dc;
+  --dark:      #141413;
+
+  /* ── Text ─────────────────────────────────────────── */
+  --text:      #141413;
+  --text2:     #3d3d3a;
+  --muted:     #5e5d59;
+  --subtle:    #888780;
+  --hairline:  #d1cfc5;
+
+  /* ── Accent ───────────────────────────────────────── */
+  --accent:    #c6613f;
+  --accent-light: #fdf3ef;
+
+  /* ── Person colours ───────────────────────────────── */
+  --ajay:      #1D9E75;
+  --archana:   #378ADD;
+
+  /* ── Tile backgrounds (Anthropic-inspired) ─────────── */
+  --weather-bg:     #191918;
+  --weather-text:   #f5f4f0;
+  --cal-ajay-bg:    #f0f7f4;
+  --cal-archana-bg: #eef4fb;
+  --quote-bg:       #dbd5ca;
+  --quote-text:     #141413;
+
+  /* ── Typography ───────────────────────────────────── */
+  --font-sans: -apple-system, "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* ── Spacing ──────────────────────────────────────── */
+  --card-pad:    22px;
+  --card-gap:    14px;
+  --section-gap: 22px;
+  --radius:      14px;
+  --radius-pill: 22px;
+  --accent-bar:  4px;
+
+  /* ── Touch targets ──────────────────────────────── */
+  --nav-height:     66px;
+  --pill-height:    52px;
+  --pill-min-width: 130px;
+}

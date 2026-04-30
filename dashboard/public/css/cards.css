@@ -1,0 +1,138 @@
+/* ── Base card ────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--card-pad);
+  position: relative;
+}
+
+.card-dark {
+  background: var(--dark);
+  border-radius: var(--radius);
+  padding: var(--card-pad);
+  color: #f0eee6;
+}
+
+/* ── Card with left accent bar ───────────────────── */
+.card-accent {
+  border-left: var(--accent-bar) solid var(--accent);
+}
+
+.card-accent-ajay  { border-left: var(--accent-bar) solid var(--ajay); }
+.card-accent-archana { border-left: var(--accent-bar) solid var(--archana); }
+
+/* ── Section heading ─────────────────────────────── */
+.section-heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 14px;
+}
+
+/* ── "Why" strip ─────────────────────────────────── */
+.why-strip {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--hairline);
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.why-strip strong {
+  color: var(--text2);
+  font-weight: 600;
+}
+
+/* ── Tags / pills ─────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tag-accent    { background: rgba(198,97,63,0.12); color: var(--accent); }
+.tag-ajay      { background: rgba(29,158,117,0.12); color: var(--ajay); }
+.tag-archana   { background: rgba(55,138,221,0.12); color: var(--archana); }
+.tag-muted     { background: var(--surface2); color: var(--muted); }
+.tag-synonym   { background: rgba(29,158,117,0.12); color: var(--ajay); }
+.tag-antonym   { background: rgba(198,97,63,0.12); color: var(--accent); }
+
+/* ── Tags row ────────────────────────────────────── */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* ── Hairline divider ─────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 0.5px solid var(--hairline);
+  margin: 14px 0;
+}
+
+/* ── Two-column grid ─────────────────────────────── */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--card-gap);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--card-gap);
+}
+
+/* ── Stat card (for Health) ──────────────────────── */
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-top: 4px;
+}
+
+.stat-delta {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.stat-delta.up   { color: var(--ajay); }
+.stat-delta.down { color: var(--accent); }
+
+/* ── Loading / empty state ───────────────────────── */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--subtle);
+  font-size: 15px;
+}

@@ -8,3 +8,13 @@ dependencies = [
     "anthropic>=0.97.0",
     "python-dotenv>=1.2.2",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.12.0",
+]

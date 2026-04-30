@@ -1,0 +1,88 @@
+{
+  "name": "Archana",
+  "initials": "AR",
+  "color": "blue",
+  "timezone": "America/Los_Angeles",
+  "location": "Campbell, CA",
+
+  "career": {
+    "current_role": "Product Manager",
+    "company": "TODO — company name",
+    "level": "TODO — e.g. Senior PM / PM II",
+    "next_level": "TODO — e.g. Group PM / Director of Product",
+    "future_level": "TODO — e.g. VP of Product",
+    "domain": "TODO — e.g. Consumer / Platform / Health tech",
+    "skills_current": [
+      "TODO — e.g. Product strategy",
+      "TODO — e.g. Cross-functional leadership",
+      "TODO — e.g. Data-driven decision making"
+    ],
+    "skills_to_learn": [
+      "TODO — e.g. Executive stakeholder management",
+      "TODO — e.g. P&L ownership",
+      "TODO — e.g. Building and scaling PM teams",
+      "TODO — e.g. Go-to-market strategy"
+    ],
+    "resume": {
+      "summary": "TODO — 2-3 sentence career summary",
+      "experience": [
+        {
+          "role": "Product Manager",
+          "company": "TODO",
+          "years": "TODO",
+          "highlights": [
+            "TODO — key achievement",
+            "TODO — key achievement"
+          ]
+        },
+        {
+          "role": "TODO — previous role",
+          "company": "TODO",
+          "years": "TODO",
+          "highlights": [
+            "TODO",
+            "TODO"
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "TODO — e.g. MBA / B.S. Engineering",
+          "school": "TODO",
+          "year": "TODO"
+        }
+      ],
+      "certifications": ["TODO"]
+    }
+  },
+
+  "learning": {
+    "word_style": "elegant, poetic, and emotionally resonant words",
+    "interests": ["wellness", "psychology", "design", "leadership"]
+  },
+
+  "news_signals": {
+    "domains": [
+      "health and wellness research",
+      "product management",
+      "women in leadership",
+      "mindfulness and psychology"
+    ],
+    "exclude": ["politics", "crime", "celebrity news", "sports"],
+    "tone": "empowering and actionable"
+  },
+
+  "health": {
+    "steps_goal": 10000,
+    "device": "apple_watch",
+    "available_nearby": [
+      "TODO — fill with REAL locations in Campbell / San Jose",
+      "e.g. Los Gatos Creek Trail (10 min walk from home)",
+      "e.g. Vasona Lake County Park (hiking/walking, 5 min drive)",
+      "e.g. Home yoga mat + resistance bands"
+    ],
+    "exercise_preferences": ["yoga", "walking", "hiking"],
+    "avoid": [],
+    "typical_available_time": "morning before 9am"
+  }
+}

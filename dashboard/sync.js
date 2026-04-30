@@ -14,6 +14,7 @@ const path = require('path');
 
 const { fetchCalendar } = require('./lib/google-calendar');
 const { fetchSteps }    = require('./lib/fitbit');
+const { fetchWeather }  = require('./lib/weather');
 
 const DATA_PATH = path.join(__dirname, 'data.json');
 
@@ -42,12 +43,13 @@ async function sync() {
   const archanaIcsUrl = process.env.ARCHANA_CALENDAR_ICS_URL || null;
 
   // Run all fetches in parallel — failure in one never blocks others
-  const [ajayCalResult, archanaCalResult, fitbitResult] = await Promise.allSettled([
+  const [ajayCalResult, archanaCalResult, fitbitResult, weatherResult] = await Promise.allSettled([
     fetchCalendar(ajayIcsUrl),
     archanaIcsUrl
       ? fetchCalendar(archanaIcsUrl)
       : Promise.resolve({ events: [] }),
-    fetchSteps()
+    fetchSteps(),
+    fetchWeather()
   ]);
 
   // Build ajay data — preserve any existing fields not being updated
@@ -85,6 +87,13 @@ async function sync() {
   updates.ajay    = ajay;
   updates.archana = archana;
 
+  // Weather for both cities
+  if (weatherResult.status === 'fulfilled') {
+    updates.weather = weatherResult.value;
+  } else {
+    console.warn('[weather]        ⚠️  fetch failed:', weatherResult.reason?.message);
+  }
+
   // Merge — fields not in `updates` (quote, etc.) are preserved from current
   const merged = { ...current, ...updates };
   fs.writeFileSync(DATA_PATH, JSON.stringify(merged, null, 2));
@@ -94,6 +103,7 @@ async function sync() {
     `ajay-cal: ${ajayCalResult.status}`,
     `| archana-cal: ${archanaIcsUrl ? archanaCalResult.status : 'skipped'}`,
     `| fitbit: ${fitbitResult.status}`,
+    `| weather: ${weatherResult.status}`,
     fitbitResult.status === 'fulfilled'
       ? `(${fitbitResult.value.steps} / ${fitbitResult.value.steps_goal} steps)`
       : ''

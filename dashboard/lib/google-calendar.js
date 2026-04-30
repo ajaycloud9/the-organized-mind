@@ -28,7 +28,7 @@ function dayLabel(date, tz) {
 // icsUrl: the full private/secret ICS URL for one calendar
 // Returns: { events } — up to 5 upcoming non-all-day events within 7 days
 async function fetchCalendar(icsUrl) {
-  const tz = process.env.DISPLAY_TIMEZONE || 'Asia/Kolkata';
+  const tz = process.env.DISPLAY_TIMEZONE || 'America/Los_Angeles';
 
   if (!icsUrl) throw new Error('No ICS URL provided to fetchCalendar()');
 

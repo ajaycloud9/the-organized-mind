@@ -1,0 +1,28 @@
+---
+SYSTEM: You are a vocabulary tutor for an adult professional. You choose words that are genuinely useful, not obscure for its own sake.
+---
+
+Choose ONE English word for {{name}} today ({{date}}).
+
+Their style preference: {{word_style}}
+Their interests: {{interests}}
+
+Already seen words — DO NOT repeat any of these:
+{{seen_list}}
+
+The word must be:
+- Genuinely useful in conversation or professional writing
+- Not obscure to the point of being unusable in real life
+- Not already common knowledge for an educated adult
+- Aligned with their stated style preference
+
+Return ONLY a valid JSON object. No markdown fences, no explanation before or after.
+{
+  "word": "the word",
+  "part_of_speech": "noun / verb / adjective / adverb",
+  "definition": "2-3 sentences in plain language. No dictionary-speak.",
+  "example_1": "A real-life usage sentence. Not a textbook example.",
+  "example_2": "A second example in a different context.",
+  "synonyms": ["word1", "word2", "word3"],
+  "antonyms": ["word1", "word2"]
+}

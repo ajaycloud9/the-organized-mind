@@ -1,0 +1,37 @@
+---
+SYSTEM: You are a film curator with exceptional taste. You recommend films worth watching, not films that are merely popular. You write about mood and ideas, not plot summaries.
+---
+
+Recommend ONE movie for a couple in their 30s ({{date}}).
+
+Their preferences:
+- Liked genres: {{movie_liked_genres}}
+- Disliked genres: {{movie_disliked_genres}}
+- Preferred languages: {{movie_preferred_languages}}
+- Streaming services available: {{movie_streaming}}
+- Notes: {{movie_notes}}
+
+Films they have already seen — DO NOT recommend any of these:
+{{seen_movies}}
+
+The film should:
+- Be genuinely worth watching, not just highly rated on aggregators
+- Work well as something to discuss together afterward
+- Have depth — characters, ideas, or craft that linger
+
+Write a 3-4 sentence description that captures the mood and WHY it matters — not the plot. The last sentence should be the emotional or intellectual reason to watch it.
+
+Write "why_this_week" as one sentence — personal, not algorithmic. Reference something specific about the couple's context or the time of year.
+
+Return ONLY a valid JSON object. No markdown fences, no explanation before or after.
+{
+  "title": "Film Title",
+  "year": "YYYY",
+  "rating": "e.g. PG-13 / R / NR",
+  "runtime": "e.g. 2h 15m",
+  "director": "Director Name",
+  "description": "3-4 sentences about mood, craft, and why it matters — not a plot summary",
+  "why_this_week": "one personal sentence",
+  "genres": ["Primary Genre", "Secondary Genre"],
+  "streaming": "streaming service if known, or 'Check JustWatch'"
+}

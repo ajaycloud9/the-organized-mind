@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>The Organised Mind</title>
+
+  <!-- Design system -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/cards.css">
+</head>
+<body>
+  <div id="app">
+    <div id="header"></div>
+
+    <div id="content">
+      <div id="tab-home"     class="tab-panel active"></div>
+      <div id="tab-words"    class="tab-panel"></div>
+      <div id="tab-focus"    class="tab-panel"></div>
+      <div id="tab-health"   class="tab-panel"></div>
+      <div id="tab-together" class="tab-panel"></div>
+      <div id="tab-signal"   class="tab-panel"></div>
+    </div>
+
+    <nav id="nav"></nav>
+  </div>
+
+  <!-- Shared components -->
+  <script src="/components/person-switcher.js"></script>
+  <script src="/components/header.js"></script>
+  <script src="/components/nav.js"></script>
+
+  <!-- Tab modules -->
+  <script src="/tabs/home.js"></script>
+  <script src="/tabs/words.js"></script>
+  <script src="/tabs/focus.js"></script>
+  <script src="/tabs/health.js"></script>
+  <script src="/tabs/together.js"></script>
+  <script src="/tabs/signal.js"></script>
+
+  <!-- Bootstrap -->
+  <script>
+    // ── State ────────────────────────────────────────
+    const state = {
+      data: null,       // from /data  (calendar, steps)
+      aiData: null,     // from /ai-data (Claude content)
+      activeTab: 'home',
+    };
+
+    // ── Data fetching ────────────────────────────────
+    async function fetchAll() {
+      try {
+        const [dataRes, aiRes] = await Promise.allSettled([
+          fetch('/data').then(r => r.json()),
+          fetch('/ai-data').then(r => r.json()),
+        ]);
+        if (dataRes.status === 'fulfilled') state.data = dataRes.value;
+        if (aiRes.status  === 'fulfilled') state.aiData = aiRes.value;
+        renderAll();
+      } catch (e) {
+        console.error('Fetch failed:', e);
+      }
+    }
+
+    // ── Render all active components ─────────────────
+    function renderAll() {
+      if (window.Header) Header.render(state.data);
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const renderers = {
+        home:     () => window.HomeTab    && HomeTab.render(state.data, state.aiData),
+        words:    () => window.WordsTab   && WordsTab.render(state.aiData),
+        focus:    () => window.FocusTab   && FocusTab.render(state.aiData),
+        health:   () => window.HealthTab  && HealthTab.render(state.data, state.aiData),
+        together: () => window.TogetherTab && TogetherTab.render(state.aiData),
+        signal:   () => window.SignalTab  && SignalTab.render(state.aiData),
+      };
+      renderers[state.activeTab]?.();
+    }
+
+    // ── Tab switching ─────────────────────────────────
+    function switchTab(tabId) {
+      if (state.activeTab === tabId) return;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${tabId}`).classList.add('active');
+      state.activeTab = tabId;
+      if (window.Nav) Nav.setActive(tabId);
+      renderActiveTab();
+    }
+
+    // ── Auto-tab schedule ─────────────────────────────
+    const AUTO_SCHEDULE = [
+      { hour: 6,  minute: 0,  tab: 'home'     },
+      { hour: 7,  minute: 0,  tab: 'words'    },
+      { hour: 7,  minute: 30, tab: 'focus'    },
+      { hour: 7,  minute: 50, tab: 'health'   },
+      { hour: 8,  minute: 15, tab: 'together' },
+      { hour: 8,  minute: 40, tab: 'signal'   },
+      { hour: 9,  minute: 0,  tab: 'home'     },
+    ];
+
+    let lastAutoTab = null;
+
+    function checkAutoSchedule() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const totalMin = h * 60 + m;
+
+      // Find the latest scheduled slot that has passed
+      let target = null;
+      for (const slot of AUTO_SCHEDULE) {
+        const slotMin = slot.hour * 60 + slot.minute;
+        if (slotMin <= totalMin) target = slot.tab;
+      }
+
+      if (target && target !== lastAutoTab) {
+        lastAutoTab = target;
+        switchTab(target);
+      }
+    }
+
+    // ── Boot ──────────────────────────────────────────
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.Nav) Nav.init(switchTab);
+      if (window.Header) Header.init();
+
+      fetchAll();
+
+      // Refresh data every 60 seconds
+      setInterval(fetchAll, 60_000);
+
+      // Check auto-tab schedule every 30 seconds
+      checkAutoSchedule();
+      setInterval(checkAutoSchedule, 30_000);
+    });
+  </script>
+</body>
+</html>

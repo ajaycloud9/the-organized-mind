@@ -1,0 +1,89 @@
+{
+  "name": "Ajay",
+  "initials": "AJ",
+  "color": "green",
+  "timezone": "America/Los_Angeles",
+  "location": "Campbell, CA",
+
+  "career": {
+    "current_role": "Senior Software Engineer",
+    "company": "TODO — company name",
+    "level": "Senior",
+    "next_level": "Staff Engineer",
+    "future_level": "Principal / Architect",
+    "domain": "TODO — e.g. Networking infrastructure / Platform engineering",
+    "skills_current": [
+      "TODO — e.g. Distributed systems design",
+      "TODO — e.g. Python / Go",
+      "TODO — e.g. Kubernetes"
+    ],
+    "skills_to_learn": [
+      "TODO — e.g. System design at Staff scope",
+      "TODO — e.g. Technical leadership",
+      "TODO — e.g. RFC / design doc writing",
+      "TODO — e.g. Cross-team influence"
+    ],
+    "resume": {
+      "summary": "TODO — 2-3 sentence career summary",
+      "experience": [
+        {
+          "role": "Senior Software Engineer",
+          "company": "TODO",
+          "years": "TODO",
+          "highlights": [
+            "TODO — key achievement",
+            "TODO — key achievement"
+          ]
+        },
+        {
+          "role": "TODO — previous role",
+          "company": "TODO",
+          "years": "TODO",
+          "highlights": [
+            "TODO",
+            "TODO"
+          ]
+        }
+      ],
+      "education": [
+        {
+          "degree": "TODO — e.g. B.S. Computer Science",
+          "school": "TODO",
+          "year": "TODO"
+        }
+      ],
+      "certifications": ["TODO — e.g. AWS Solutions Architect"]
+    }
+  },
+
+  "learning": {
+    "word_style": "mix of uncommon, practical, and philosophical",
+    "interests": ["technology", "science", "philosophy", "systems thinking"]
+  },
+
+  "news_signals": {
+    "domains": [
+      "AI and machine learning",
+      "networking technology",
+      "India tech sector",
+      "science breakthroughs"
+    ],
+    "exclude": ["politics", "crime", "celebrity news", "sports"],
+    "tone": "opportunity and insight, not anxiety"
+  },
+
+  "health": {
+    "steps_goal": 10000,
+    "device": "fitbit",
+    "available_nearby": [
+      "TODO — fill with REAL locations in Campbell / San Jose",
+      "e.g. Los Gatos Creek Trail (10 min walk from home)",
+      "e.g. Vasona Lake County Park (hiking/walking, 5 min drive)",
+      "e.g. 24 Hour Fitness Campbell (0.5 miles)",
+      "e.g. Home dumbbells + yoga mat"
+    ],
+    "exercise_preferences": ["running", "walking", "hiking"],
+    "avoid": [],
+    "typical_available_time": "morning before 9am"
+  }
+}

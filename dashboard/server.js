@@ -4,6 +4,7 @@ const fs = require('fs');
 const app = express();
 const PORT = 3000;
 const DATA_PATH = path.join(__dirname, 'data.json');
+const AI_DATA_PATH = path.join(__dirname, '..', 'ai', 'output', 'ai-data.json');
 
 app.use(express.json());
 app.use(express.text());
@@ -15,6 +16,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 // API endpoint — dashboard reads fresh data here
 app.get('/data', (req, res) => {
   res.sendFile(DATA_PATH);
+});
+
+// API endpoint — dashboard reads AI-generated content here
+app.get('/ai-data', (req, res) => {
+  if (!fs.existsSync(AI_DATA_PATH)) {
+    return res.status(404).json({ error: 'ai-data.json not yet generated — run ai-sync.py' });
+  }
+  res.sendFile(AI_DATA_PATH);
 });
 
 // POST endpoint — sync.js or manual curl writes data here (merge, not replace)

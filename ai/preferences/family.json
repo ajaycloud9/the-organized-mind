@@ -1,0 +1,52 @@
+{
+  "members": ["Ajay", "Archana"],
+  "location": "Campbell, CA",
+  "family_city_india": "Varanasi, India",
+
+  "entertainment": {
+    "movies": {
+      "liked_genres": [
+        "TODO — e.g. Drama, Sci-fi, Thriller, World cinema"
+      ],
+      "disliked_genres": [
+        "TODO — e.g. Horror, Slasher, Rom-com"
+      ],
+      "preferred_languages": ["English", "Hindi"],
+      "streaming_services": [
+        "TODO — e.g. Netflix, Prime Video, Mubi, Apple TV+"
+      ],
+      "notes": "TODO — e.g. We enjoy films with complex characters and ideas. We like films that give us something to discuss over dinner."
+    },
+    "books": {
+      "liked_genres": [
+        "TODO — e.g. Literary fiction, Non-fiction, Science, Philosophy"
+      ],
+      "notes": "TODO — e.g. We prefer books that challenge assumptions and introduce new frameworks for thinking."
+    },
+    "restaurants": {
+      "area": "Campbell / San Jose / South Bay, CA",
+      "cuisines_liked": [
+        "TODO — e.g. Indian, Japanese, Mediterranean, Modern American"
+      ],
+      "budget": "$$-$$$",
+      "notes": "TODO — e.g. We enjoy neighbourhood spots with strong menus over trendy places. We like places good for conversation."
+    }
+  },
+
+  "quote": {
+    "sources": [
+      "Stoic philosophers",
+      "scientists",
+      "authors",
+      "technologists",
+      "poets",
+      "ancient wisdom"
+    ],
+    "tone": "grounding, motivating, thought-provoking",
+    "exclude": [
+      "religious proselytising",
+      "political figures",
+      "motivational poster clichés"
+    ]
+  }
+}
